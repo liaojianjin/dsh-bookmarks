@@ -66,6 +66,8 @@ One npm package hosts both halves of the plugin:
 
 ## Development
 
+Development dependencies target DSH `0.3.0-rc.1`. The host reads original assistant replies directly from the event log so it also works on `0.2.2-rc.1`.
+
 The per-reply note/tag editor uses a native DSH modal so it cannot stretch or
 be clipped by the message action strip. The bookmark center portals to the page
 root, clears desktop window chrome, and overrides ordinary-dialog size caps

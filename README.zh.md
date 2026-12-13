@@ -74,6 +74,10 @@ npm test               # Remote 清单校验及收藏读写回归测试
 
 `lib/client.js` 随包发布，安装时无构建步骤。
 
+### DSH 0.3.0-rc.1 适配
+
+新版移除了 `@deepseek-ai/dsh-session/surface` 入口。插件直接从会话日志读取原始回复，跳过替换记录和空消息，仍兼容 `0.2.2-rc.1`。
+
 ### DSH 0.2.1 适配
 
 DSH 0.2.1 的会话持久化改用 `stat/open` 和只读 handle，移除了旧的

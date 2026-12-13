@@ -10,16 +10,16 @@ const event = {
 };
 const request = { sessionId: header.id, messageId: "message-1", ifVersion: null };
 
-function fixture({ legacy = false, live = false, missing = false, stale = false, readError = false, flush = true } = {}) {
+function fixture({ target = event, legacy = false, live = false, missing = false, stale = false, readError = false, flush = true } = {}) {
   let row;
   let closed = 0;
   let flushed = false;
   let writes = 0;
-  const inspection = () => ({ meta: header, events: stale || (live && !flushed) ? [] : [event] });
-  const owner = { header, snapshotEvents: () => [event] };
+  const inspection = () => ({ meta: header, events: stale || (live && !flushed) ? [] : [target] });
+  const owner = { header, snapshotEvents: () => [target] };
   const persistence = legacy ? {
     listSnapshots: async () => missing ? [] : [{ header }],
-    inspect: async () => ({ meta: header, events: [event] }),
+    inspect: async () => ({ meta: header, events: [target] }),
     readFrom: async () => inspection(),
   } : {
     stat: async () => missing ? undefined : { header },
@@ -72,6 +72,17 @@ for (const legacy of [false, true]) {
       assert.deepEqual(f.service.list().value.items, []);
     });
   }
+}
+
+for (const [name, target] of [
+  ["a replacement event", { ...event, surfaceOp: { op: "replace" } }],
+  ["an empty assistant message", { ...event, data: { message: { ...event.data.message, content: [] } } }],
+]) {
+  test(`rejects a matching ID on ${name}`, async () => {
+    const f = fixture({ target });
+    assert.equal((await f.service.put(request)).error.code, "target-not-found");
+    assert.equal(f.writes(), 0);
+  });
 }
 
 test("missing session is a business failure", async () => {
