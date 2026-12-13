@@ -24,6 +24,8 @@ Bookmark assistant replies in [DeepSeek Harness](https://github.com/deepseek-ai/
 
 ## Install
 
+Requires DSH `0.2.1-rc.1` or later. The browser uses the Zod module provided by DSH. The host keeps its own Zod dependency.
+
 ```sh
 dsh plugin --profile web add dsh-bookmarks
 ```
@@ -74,7 +76,7 @@ root, clears desktop window chrome, and overrides ordinary-dialog size caps
 from themes such as Claude Style. Search and export wrap in narrow windows.
 
 ```sh
-npm install            # zod + esbuild (dev only)
+npm install            # install dependencies
 npm run build          # bundles src/client into lib/client.js
 npm test               # Remote manifest checks and bookmark regression tests
 ```

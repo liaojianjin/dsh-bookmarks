@@ -24,6 +24,8 @@
 
 ## 安装
 
+最低支持 DSH `0.2.1-rc.1`。浏览器端复用 DSH 提供的 Zod，服务端仍通过 npm 依赖加载 Zod。
+
 ```sh
 dsh plugin --profile web add dsh-bookmarks
 ```
@@ -67,7 +69,7 @@ bundle 行暴露三个可选上限：
 ## 开发
 
 ```sh
-npm install            # zod + esbuild（仅开发）
+npm install            # 安装依赖
 npm run build          # 将 src/client 打包为 lib/client.js
 npm test               # Remote 清单校验及收藏读写回归测试
 ```
