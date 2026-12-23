@@ -24,7 +24,7 @@
 
 ## 安装
 
-最低支持 DSH `0.2.1-rc.1`。浏览器端复用 DSH 提供的 Zod，服务端仍通过 npm 依赖加载 Zod。
+最低支持 DSH `0.2.1-rc.1`，开发依赖使用 DSH `0.4.0-alpha.1` 和 Cordis `4.2.2-alpha.3`。浏览器端复用 DSH 提供的 Zod，服务端仍通过 npm 依赖加载 Zod。
 
 ```sh
 dsh plugin --profile web add dsh-bookmarks

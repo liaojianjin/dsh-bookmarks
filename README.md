@@ -68,7 +68,7 @@ One npm package hosts both halves of the plugin:
 
 ## Development
 
-Development dependencies target DSH `0.3.0-rc.1`. The host reads original assistant replies directly from the event log so it also works on `0.2.2-rc.1`.
+Development dependencies target DSH `0.4.0-alpha.1` with Cordis `4.2.2-alpha.3`. The host reads original assistant replies directly from the event log so it also works on `0.2.2-rc.1`.
 
 The per-reply note/tag editor uses a native DSH modal so it cannot stretch or
 be clipped by the message action strip. The bookmark center portals to the page
